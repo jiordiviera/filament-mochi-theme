@@ -1,0 +1,491 @@
+/*
+ * Soft, compact look for Filament panels: rounded cards on a tinted ground,
+ * pill controls and tight rows. Plain CSS outside any layer, so it wins over
+ * Filament's own rules without `!important`, and needs no build step.
+ *
+ * Every value below can be set from PHP, see README.md. By default the colours
+ * follow the panel's own `primary` and `gray`.
+ */
+:root {
+    --ft-ground: var(--gray-50);
+    --ft-card: #ffffff;
+    --ft-field: var(--gray-100);
+    --ft-head: color-mix(in oklab, var(--gray-50) 60%, #ffffff);
+    --ft-line: var(--gray-200);
+    --ft-active: var(--primary-100);
+    --ft-active-ink: var(--primary-800);
+    --ft-shadow: 0 4px 16px rgb(0 0 0 / 6%), 0 1px 3px rgb(0 0 0 / 5%);
+    --ft-radius: 0.875rem;
+    --ft-control-radius: 999px;
+    --ft-field-radius: 0.75rem;
+    --ft-density: 1;
+    --ft-heading-font: var(--font-family-serif), ui-sans-serif, sans-serif;
+    --ft-figure-font: var(--font-family-mono), ui-monospace, monospace;
+}
+
+.dark {
+    --ft-ground: var(--gray-950);
+    --ft-card: var(--gray-900);
+    --ft-field: var(--gray-800);
+    --ft-head: color-mix(in oklab, var(--gray-900) 60%, var(--gray-800));
+    --ft-line: var(--gray-800);
+    --ft-active: color-mix(in oklab, var(--primary-500) 24%, var(--gray-900));
+    --ft-active-ink: var(--primary-300);
+    --ft-shadow: 0 1px 2px rgb(0 0 0 / 40%);
+}
+
+.fi-body {
+    background-color: var(--ft-ground);
+    font-variant-numeric: lining-nums;
+}
+
+/* Titles */
+.fi-header-heading,
+.fi-simple-header-heading,
+.fi-section-header-heading,
+.fi-modal-heading,
+.fi-ta-header-heading,
+.fi-wi-chart-heading {
+    font-family: var(--ft-heading-font);
+}
+
+.fi-header-heading {
+    font-size: 1.25rem;
+    line-height: 1.75rem;
+    letter-spacing: -0.015em;
+}
+
+.fi-page-header-main-ctn {
+    row-gap: calc(1rem * var(--ft-density));
+    padding-block: calc(1rem * var(--ft-density)) calc(1.5rem * var(--ft-density));
+}
+
+.fi-page-content {
+    row-gap: calc(1rem * var(--ft-density));
+}
+
+.fi-breadcrumbs {
+    margin-bottom: 0;
+}
+
+.fi-breadcrumbs-item-label {
+    font-size: 0.75rem;
+}
+
+/* Side menu */
+.fi-sidebar,
+:not(.fi-body-has-topbar) .fi-sidebar-header {
+    background-color: var(--ft-ground);
+}
+
+.fi-sidebar-header {
+    height: 3.25rem;
+}
+
+.fi-sidebar-header-controls::after {
+    display: none;
+}
+
+.fi-sidebar-header-controls .fi-global-search-ctn {
+    padding-inline: calc(0.75rem * var(--ft-density));
+}
+
+.fi-sidebar-nav {
+    padding: calc(0.75rem * var(--ft-density));
+    row-gap: calc(0.75rem * var(--ft-density));
+}
+
+.fi-sidebar-nav-groups {
+    margin-inline: 0;
+    row-gap: calc(0.75rem * var(--ft-density));
+}
+
+.fi-sidebar-group,
+.fi-sidebar-group-items {
+    row-gap: 1px;
+}
+
+.fi-sidebar-group-btn {
+    padding: calc(0.125rem * var(--ft-density)) calc(0.625rem * var(--ft-density));
+}
+
+.fi-sidebar-group-label {
+    font-size: 0.75rem;
+    font-weight: 600;
+}
+
+.fi-sidebar-item-btn,
+.fi-sidebar-database-notifications-btn {
+    column-gap: calc(0.5rem * var(--ft-density));
+    min-height: calc(1.75rem * var(--ft-density));
+    padding: calc(0.125rem * var(--ft-density)) calc(0.625rem * var(--ft-density));
+    border-radius: var(--ft-control-radius);
+}
+
+.fi-sidebar-item-btn > .fi-icon,
+.fi-sidebar-database-notifications-btn > .fi-icon {
+    width: 1.125rem;
+    height: 1.125rem;
+}
+
+.fi-sidebar-item-label,
+.fi-sidebar-database-notifications-btn > .fi-sidebar-database-notifications-btn-label {
+    font-size: 0.8125rem;
+}
+
+.fi-sidebar-item.fi-sidebar-item-has-url > .fi-sidebar-item-btn:hover,
+.fi-sidebar-database-notifications-btn:hover {
+    background-color: var(--ft-field);
+}
+
+.fi-sidebar-item.fi-active > .fi-sidebar-item-btn,
+.fi-sidebar-item.fi-active > .fi-sidebar-item-btn:hover {
+    background-color: var(--ft-active);
+}
+
+.fi-sidebar-item.fi-active > .fi-sidebar-item-btn > .fi-icon,
+.fi-sidebar-item.fi-active > .fi-sidebar-item-btn > .fi-sidebar-item-label {
+    color: var(--ft-active-ink);
+    font-weight: 700;
+}
+
+.fi-sidebar-item .fi-badge {
+    min-width: 0;
+    border-radius: var(--ft-control-radius);
+    background-color: var(--ft-field);
+    box-shadow: none;
+    color: inherit;
+    font-family: var(--ft-figure-font);
+    font-size: 0.6875rem;
+    padding: 0 calc(0.375rem * var(--ft-density));
+}
+
+.fi-sidebar-footer {
+    --sidebar-footer-margin-x: 0.75rem;
+    row-gap: calc(0.25rem * var(--ft-density));
+    margin-bottom: 0.5rem;
+    padding-top: calc(0.5rem * var(--ft-density));
+    border-color: var(--ft-line);
+}
+
+/* Cards */
+.fi-ta-ctn,
+.fi-section:not(.fi-section-not-contained):not(.fi-aside),
+.fi-wi-stats-overview-stat,
+.fi-fo-repeater-item,
+.fi-simple-main {
+    border-radius: var(--ft-radius);
+    background-color: var(--ft-card);
+    box-shadow:
+        0 0 0 1px var(--ft-line),
+        var(--ft-shadow);
+}
+
+.fi-section-header {
+    padding: calc(0.625rem * var(--ft-density)) calc(1rem * var(--ft-density));
+}
+
+.fi-section-content {
+    padding: calc(1rem * var(--ft-density));
+}
+
+.fi-section-header-heading {
+    font-size: 0.875rem;
+}
+
+/* Figures at the top of a page */
+.fi-wi-stats-overview-stat {
+    padding: calc(0.625rem * var(--ft-density)) calc(0.875rem * var(--ft-density)) calc(0.75rem * var(--ft-density));
+}
+
+.fi-wi-stats-overview-stat:has(.fi-wi-stats-overview-stat-chart) {
+    padding-bottom: calc(1.625rem * var(--ft-density));
+}
+
+.fi-wi-stats-overview-stat .fi-wi-stats-overview-stat-content {
+    row-gap: calc(0.125rem * var(--ft-density));
+}
+
+.fi-wi-stats-overview-stat .fi-wi-stats-overview-stat-label,
+.fi-wi-stats-overview-stat .fi-wi-stats-overview-stat-description {
+    font-size: 0.75rem;
+}
+
+.fi-wi-stats-overview-stat .fi-wi-stats-overview-stat-value {
+    font-family: var(--ft-figure-font);
+    font-size: 1.25rem;
+    line-height: 1.75rem;
+    letter-spacing: -0.04em;
+}
+
+.fi-wi-stats-overview-stat .fi-wi-stats-overview-stat-chart {
+    border-radius: 0 0 var(--ft-radius) var(--ft-radius);
+}
+
+/* Tabs above a table */
+.fi-tabs:not(.fi-contained) {
+    padding: calc(0.25rem * var(--ft-density));
+    border-radius: var(--ft-control-radius);
+    background-color: var(--ft-card);
+    box-shadow:
+        0 0 0 1px var(--ft-line),
+        var(--ft-shadow);
+}
+
+.fi-tabs-item {
+    padding: calc(0.25rem * var(--ft-density)) calc(0.75rem * var(--ft-density));
+    border-radius: var(--ft-control-radius);
+    font-size: 0.8125rem;
+    font-weight: 600;
+}
+
+.fi-tabs-item.fi-active {
+    background-color: var(--ft-active);
+}
+
+.fi-tabs-item.fi-active .fi-tabs-item-label,
+.fi-tabs-item.fi-active > .fi-icon {
+    color: var(--ft-active-ink);
+}
+
+/* Buttons and fields */
+.fi-btn {
+    border-radius: var(--ft-control-radius);
+    font-size: 0.8125rem;
+    font-weight: 600;
+}
+
+.fi-btn:not(.fi-size-xs) {
+    padding: calc(0.3125rem * var(--ft-density)) calc(0.875rem * var(--ft-density));
+}
+
+.fi-btn-group > .fi-btn:not(:first-child) {
+    border-start-start-radius: 0;
+    border-end-start-radius: 0;
+}
+
+.fi-btn-group > .fi-btn:not(:last-child) {
+    border-start-end-radius: 0;
+    border-end-end-radius: 0;
+}
+
+.fi-btn-group {
+    border-radius: var(--ft-control-radius);
+}
+
+.fi-input-wrp {
+    border-radius: var(--ft-field-radius);
+}
+
+.fi-ta-header-toolbar .fi-input-wrp,
+.fi-global-search-field .fi-input-wrp,
+.fi-pagination .fi-input-wrp {
+    border-radius: var(--ft-control-radius);
+    background-color: var(--ft-field);
+}
+
+.fi-ta-header-toolbar .fi-input-wrp:not(:focus-within),
+.fi-global-search-field .fi-input-wrp:not(:focus-within),
+.fi-pagination .fi-input-wrp:not(:focus-within) {
+    box-shadow: none;
+}
+
+.fi-input,
+.fi-select-input {
+    padding-block: calc(0.25rem * var(--ft-density));
+    font-size: 0.8125rem;
+}
+
+.fi-checkbox-input {
+    border-radius: var(--ft-control-radius);
+}
+
+/* Status labels */
+.fi-badge {
+    border-radius: var(--ft-control-radius);
+    padding: calc(0.0625rem * var(--ft-density)) calc(0.5rem * var(--ft-density));
+    box-shadow: none;
+    font-size: 0.71875rem;
+    font-weight: 600;
+}
+
+.fi-badge:not(.fi-color) {
+    background-color: var(--ft-field);
+}
+
+/* Tables */
+.fi-ta-ctn .fi-ta-header-toolbar {
+    padding: calc(0.5rem * var(--ft-density)) calc(0.75rem * var(--ft-density));
+    border-color: var(--ft-line);
+}
+
+.fi-ta-ctn .fi-ta-header-toolbar > * {
+    min-height: calc(2rem * var(--ft-density));
+}
+
+.fi-ta-ctn .fi-ta-header {
+    padding: calc(0.625rem * var(--ft-density)) calc(0.875rem * var(--ft-density));
+    border-color: var(--ft-line);
+}
+
+.fi-ta-table > thead > tr {
+    background-color: var(--ft-head);
+}
+
+.fi-ta-header-cell,
+.fi-ta-header-cell:first-of-type,
+.fi-ta-header-cell:last-of-type {
+    padding: calc(0.4375rem * var(--ft-density)) calc(0.625rem * var(--ft-density));
+    font-size: 0.75rem;
+}
+
+.fi-ta-table,
+.fi-ta-table > tbody,
+.fi-ta-table > thead,
+.fi-ta-row {
+    border-color: var(--ft-line);
+}
+
+.fi-ta-cell:first-child {
+    padding-inline-start: calc(0.25rem * var(--ft-density));
+}
+
+.fi-ta-cell:last-child {
+    padding-inline-end: calc(0.25rem * var(--ft-density));
+}
+
+.fi-ta-cell:has(.fi-ta-actions),
+.fi-ta-cell:has(.fi-ta-record-checkbox),
+.fi-ta-cell.fi-ta-selection-cell {
+    padding: calc(0.25rem * var(--ft-density)) calc(0.75rem * var(--ft-density));
+}
+
+.fi-ta-text:not(.fi-inline),
+.fi-ta-icon:not(.fi-inline) {
+    padding: calc(0.375rem * var(--ft-density)) calc(0.625rem * var(--ft-density));
+}
+
+.fi-ta-text-item,
+.fi-ta-text-item.fi-size-sm,
+.fi-ta-placeholder {
+    font-size: 0.8125rem;
+    line-height: 1.25rem;
+}
+
+.fi-ta-text-description {
+    font-size: 0.75rem;
+    line-height: 1rem;
+}
+
+.fi-ta-row > .fi-ta-cell:nth-child(1 of :not(.fi-ta-selection-cell)) .fi-ta-text-item {
+    font-weight: 600;
+}
+
+/* Amounts and dates line up in the figure font */
+.fi-ta-cell[class*='-amount'] .fi-ta-text-item,
+.fi-ta-cell[class*='-at'] .fi-ta-text-item,
+.fi-ta-cell[class*='-date'] .fi-ta-text-item,
+.fi-ta-cell[class*='-reference'] .fi-ta-text-item {
+    font-family: var(--ft-figure-font);
+    font-size: 0.75rem;
+    letter-spacing: -0.02em;
+}
+
+.fi-ta-row:hover {
+    background-color: var(--ft-head);
+}
+
+.fi-ta-ctn .fi-pagination {
+    padding: calc(0.375rem * var(--ft-density)) calc(0.75rem * var(--ft-density));
+    border-color: var(--ft-line);
+    font-size: 0.8125rem;
+}
+
+/* Floating panels */
+.fi-dropdown-panel,
+.fi-modal-window:not(.fi-modal-slide-over-window) {
+    border-radius: var(--ft-radius);
+    background-color: var(--ft-card);
+}
+
+.fi-dropdown-list-item {
+    border-radius: calc(var(--ft-radius) * 0.7);
+    padding-block: calc(0.375rem * var(--ft-density));
+    font-size: 0.8125rem;
+}
+
+/* Two-line cells stay short */
+.fi-ta-text.fi-ta-text-has-descriptions,
+.fi-ta-text:has(.fi-ta-text-description) {
+    row-gap: 0;
+    padding-block: calc(0.25rem * var(--ft-density));
+}
+
+.fi-ta-text .fi-ta-text-description {
+    margin: 0;
+    line-height: 1rem;
+}
+
+.fi-checkbox-input {
+    width: 1rem;
+    height: 1rem;
+}
+
+/* Groups of figures without a card of their own */
+.fi-section.fi-section-not-contained,
+.fi-wi-stats-overview .fi-section {
+    row-gap: calc(0.5rem * var(--ft-density));
+}
+
+.fi-section-not-contained > .fi-section-header,
+.fi-section-not-contained > .fi-section-content-ctn > .fi-section-content,
+.fi-wi-stats-overview .fi-section-header,
+.fi-wi-stats-overview .fi-section-content {
+    padding-inline: 0;
+    padding-block: 0;
+}
+
+.fi-wi-stats-overview .fi-grid,
+.fi-wi {
+    gap: calc(0.75rem * var(--ft-density));
+}
+
+.fi-section-header-description,
+.fi-header-subheading {
+    margin-top: 0;
+    font-size: 0.8125rem;
+    line-height: 1.25rem;
+}
+
+.fi-fo-field-label-content {
+    font-size: 0.8125rem;
+}
+
+.fi-global-search-field .fi-input-wrp-label {
+    font-size: 0.6875rem;
+}
+
+.fi-badge.fi-color-primary {
+    background-color: var(--ft-active);
+    color: var(--ft-active-ink);
+}
+
+/* Pictures in a row do not make it taller */
+.fi-ta-image:not(.fi-inline) {
+    padding: calc(0.125rem * var(--ft-density)) calc(0.625rem * var(--ft-density));
+}
+
+.fi-ta-image img {
+    max-height: 1.75rem;
+    object-fit: contain;
+}
+
+.fi-ta-image.fi-circular img {
+    max-width: 1.75rem;
+    object-fit: cover;
+}
+
+/* Long texts keep a readable width when the table scrolls sideways */
+.fi-ta-text.fi-wrapped {
+    min-width: 11rem;
+}
