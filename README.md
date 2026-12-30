@@ -2,7 +2,7 @@
 
 A soft, compact look for [Filament](https://filamentphp.com) panels: rounded cards on a tinted ground, pill controls, tight rows, light and dark modes. It is plain CSS, so there is no Tailwind or Vite build to set up.
 
-Requires PHP 8.2 and Filament 5.
+Requires PHP 8.3 and Filament 5.
 
 ## Install
 
