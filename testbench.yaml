@@ -1,0 +1,9 @@
+providers:
+  - Workbench\App\HoneyPanel
+  - Workbench\App\OceanPanel
+  - Workbench\App\ForestPanel
+  - Workbench\App\MonoPanel
+
+env:
+  - CACHE_STORE=file
+  - SESSION_DRIVER=file

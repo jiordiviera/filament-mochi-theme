@@ -4,6 +4,8 @@ A soft, compact look for [Filament](https://filamentphp.com) panels: rounded car
 
 Requires PHP 8.3 and Filament 5.
 
+![Orders page with the Honey preset in light mode](https://raw.githubusercontent.com/jiordiviera/filament-soft-theme/main/art/honey-light.png)
+
 ## Install
 
 ```bash
@@ -67,9 +69,22 @@ SoftThemePlugin::make()
 
 Values are written in the page as they are. Do not pass text typed by your users.
 
+## Presets
+
+| Preset | Light | Dark |
+|---|---|---|
+| `Honey` | ![Honey, light](https://raw.githubusercontent.com/jiordiviera/filament-soft-theme/main/art/honey-light.png) | ![Honey, dark](https://raw.githubusercontent.com/jiordiviera/filament-soft-theme/main/art/honey-dark.png) |
+| `Ocean` | ![Ocean, light](https://raw.githubusercontent.com/jiordiviera/filament-soft-theme/main/art/ocean-light.png) | ![Ocean, dark](https://raw.githubusercontent.com/jiordiviera/filament-soft-theme/main/art/ocean-dark.png) |
+| `Forest` | ![Forest, light](https://raw.githubusercontent.com/jiordiviera/filament-soft-theme/main/art/forest-light.png) | ![Forest, dark](https://raw.githubusercontent.com/jiordiviera/filament-soft-theme/main/art/forest-dark.png) |
+| `Mono` | ![Mono, light](https://raw.githubusercontent.com/jiordiviera/filament-soft-theme/main/art/mono-light.png) | ![Mono, dark](https://raw.githubusercontent.com/jiordiviera/filament-soft-theme/main/art/mono-dark.png) |
+
 ## Custom CSS
 
 Each value is a CSS variable named `--ft-` plus the name above, so your own stylesheet can use them too: `background: var(--ft-card)`.
+
+## Demo
+
+Clone the repository, run `composer install` then `composer demo`, and open `/honey`, `/ocean`, `/forest` or `/mono`. The data is made up.
 
 ## Tests
 
