@@ -77,6 +77,10 @@ Each value is a CSS variable named `--ft-` plus the name above, so your own styl
 composer test
 ```
 
+## Contributing
+
+See [CONTRIBUTING.md](CONTRIBUTING.md).
+
 ## License
 
 [MIT](LICENSE.md)
