@@ -1,5 +1,5 @@
 {
-    "name": "jiordiviera/filament-soft-theme",
+    "name": "jiordiviera/filament-mochi-theme",
     "description": "A soft, compact and fully customisable theme for Filament panels. No build step.",
     "keywords": [
         "filament",
@@ -9,7 +9,7 @@
         "theme",
         "compact"
     ],
-    "homepage": "https://github.com/jiordiviera/filament-soft-theme",
+    "homepage": "https://github.com/jiordiviera/filament-mochi-theme",
     "license": "MIT",
     "authors": [
         {
