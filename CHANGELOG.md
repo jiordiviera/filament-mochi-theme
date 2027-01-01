@@ -4,6 +4,11 @@ The format follows [Keep a Changelog](https://keepachangelog.com), and versions 
 
 ## Unreleased
 
+### Changed
+
+- The Composer package is now `jiordiviera/filament-mochi-theme`. The PHP namespace `Jiordiviera\FilamentSoftTheme` and the class `SoftThemePlugin` are unchanged.
+
+
 ### Added
 
 - Demo panels and screenshots of the four presets.
