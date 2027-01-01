@@ -1,15 +1,15 @@
-# Filament soft theme
+# Filament Mochi Theme
 
 A soft, compact look for [Filament](https://filamentphp.com) panels: rounded cards on a tinted ground, pill controls, tight rows, light and dark modes. It is plain CSS, so there is no Tailwind or Vite build to set up.
 
 Requires PHP 8.3 and Filament 5.
 
-![Orders page with the Honey preset in light mode](https://raw.githubusercontent.com/jiordiviera/filament-soft-theme/main/art/honey-light.png)
+![Orders page with the Honey preset in light mode](https://raw.githubusercontent.com/jiordiviera/filament-mochi-theme/main/art/honey-light.png)
 
 ## Install
 
 ```bash
-composer require jiordiviera/filament-soft-theme
+composer require jiordiviera/filament-mochi-theme
 php artisan filament:assets
 ```
 
@@ -73,10 +73,10 @@ Values are written in the page as they are. Do not pass text typed by your users
 
 | Preset | Light | Dark |
 |---|---|---|
-| `Honey` | ![Honey, light](https://raw.githubusercontent.com/jiordiviera/filament-soft-theme/main/art/honey-light.png) | ![Honey, dark](https://raw.githubusercontent.com/jiordiviera/filament-soft-theme/main/art/honey-dark.png) |
-| `Ocean` | ![Ocean, light](https://raw.githubusercontent.com/jiordiviera/filament-soft-theme/main/art/ocean-light.png) | ![Ocean, dark](https://raw.githubusercontent.com/jiordiviera/filament-soft-theme/main/art/ocean-dark.png) |
-| `Forest` | ![Forest, light](https://raw.githubusercontent.com/jiordiviera/filament-soft-theme/main/art/forest-light.png) | ![Forest, dark](https://raw.githubusercontent.com/jiordiviera/filament-soft-theme/main/art/forest-dark.png) |
-| `Mono` | ![Mono, light](https://raw.githubusercontent.com/jiordiviera/filament-soft-theme/main/art/mono-light.png) | ![Mono, dark](https://raw.githubusercontent.com/jiordiviera/filament-soft-theme/main/art/mono-dark.png) |
+| `Honey` | ![Honey, light](https://raw.githubusercontent.com/jiordiviera/filament-mochi-theme/main/art/honey-light.png) | ![Honey, dark](https://raw.githubusercontent.com/jiordiviera/filament-mochi-theme/main/art/honey-dark.png) |
+| `Ocean` | ![Ocean, light](https://raw.githubusercontent.com/jiordiviera/filament-mochi-theme/main/art/ocean-light.png) | ![Ocean, dark](https://raw.githubusercontent.com/jiordiviera/filament-mochi-theme/main/art/ocean-dark.png) |
+| `Forest` | ![Forest, light](https://raw.githubusercontent.com/jiordiviera/filament-mochi-theme/main/art/forest-light.png) | ![Forest, dark](https://raw.githubusercontent.com/jiordiviera/filament-mochi-theme/main/art/forest-dark.png) |
+| `Mono` | ![Mono, light](https://raw.githubusercontent.com/jiordiviera/filament-mochi-theme/main/art/mono-light.png) | ![Mono, dark](https://raw.githubusercontent.com/jiordiviera/filament-mochi-theme/main/art/mono-dark.png) |
 
 ## Custom CSS
 
